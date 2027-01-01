@@ -30,6 +30,7 @@ a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}.lav a:focus-visi
 @keyframes r{to{transform:translateX(-50%)}}
 .dj{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.dj figure{position:relative;overflow:hidden}.dj img{width:100%;aspect-ratio:3/4;object-fit:cover}.dj figure:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000c)}
 .dj figcaption{position:absolute;z-index:1;left:14px;bottom:12px;font-size:clamp(48px,6vw,84px);color:#fff}.jp{font-weight:900;font-family:"Noto Sans JP",sans-serif}.dj .jp{font-size:clamp(18px,2vw,27px)}
+.dj .ig{display:block;margin-top:6px;font:500 13px/1.4 "Montserrat",sans-serif;letter-spacing:0;text-decoration:none}.dj .ig:before{content:"";position:absolute;inset:-100vh -100vw}.dj a:hover{text-decoration:underline}.fact .g small{font-family:"Montserrat","Noto Sans JP",sans-serif;line-height:1.6;letter-spacing:0;margin-top:4px}
 .past{display:grid;margin-top:22px}.past a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--ln);text-decoration:none}.past img{width:104px;height:104px;object-fit:cover;object-position:top}.past .n{display:block;font-size:42px;color:var(--ac)}.past h3{font-size:16px;line-height:1.5}.past small{color:var(--dim);font-size:13px}
 .past a:hover h3{text-decoration:underline}
 .dj.n5 figure:first-child{grid-column:1/-1}.dj.n5 figure:first-child img{aspect-ratio:1;object-position:50% 30%}
