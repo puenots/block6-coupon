@@ -1,14 +1,13 @@
 #!/bin/bash
 # BLOCK6 パスページを生成する。
-# - 2000円ゲスト / ブルー (¥2,500→¥2,000)    : _template_discount.html → ${slug}/
-# - 関係者 / グリーン (¥2,500→¥1,000)            : _template_artist.html   → ${slug}-sp/
-# - フリー / オレンジ (FREE・UEのみ)              : _template_free.html     → ${slug}-free/
+# - 2000円ゲスト / イエロー (¥2,500→¥2,000)    : _template_discount.html → ${slug}/
+# - 関係者 / ブルー (¥2,500→¥1,000)            : _template_artist.html   → ${slug}-sp/
+# - フリー / ピンク (FREE・UEのみ)              : _template_free.html     → ${slug}-free/
 # - ルートと events/ guide/ djs/ は公式サイト。このスクリプトでは触らない
 # URLは読めるスラッグ固定（例: /ue/ と /ue-sp/）。独自ドメイン block6.djue.me で公開。
 # _template_artist.html / _template_free.html は _template_discount.html から派生生成する（正本は discount 側）。
-# ★ 1/23(2027)の回から色は STILL045 と同じ（2027-01-02 keiju）: ¥2,000=イエロー/¥1,500=オレンジ/¥1,000=ブルー/FREE=ピンク/当日客=グリーン(バンドのみ)。次の回のひな形もこの色で作る。
-# 下の色は 11/28 の回まで（終わったパスなのでそのまま）。
-# チケットの地色は受付で渡すリストバンドの色と同期させている（11/16 keiju: ¥2,000=ブルー/¥1,500=イエロー/¥1,000=グリーン/FREE=オレンジ。当日客=ピンクはバンドのみ）。
+# チケットの地色は受付で渡すリストバンドの色と同じ。金額ごとの色は STILL045 の 12/26 のパスに合わせる（2027-01-02 keiju）:
+# ¥2,000=イエロー/¥1,500=オレンジ/¥1,000=ブルー/FREE=ピンク/当日客=グリーン(バンドのみ)。11/28 の回の受付は 青/黄/緑/橙/桃 だった。
 
 set -euo pipefail
 
@@ -34,8 +33,8 @@ DISC_ONLY_DJS=("BLOCK6|block6" "BOOGIE54|boogie54")
 sed \
  -e 's|DISCOUNT PASS{{TITLE_SUFFIX}}|GUEST PASS{{TITLE_SUFFIX}}|' \
  -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">Guest Pass</div>|' \
- -e 's|--ticket-a: #47b6f0;|--ticket-a: #3ecf6e;|' \
- -e 's|--ticket-b: #2391d6;|--ticket-b: #22a852;|' \
+ -e 's|--ticket-a: #f7d21e;|--ticket-a: #47b6f0;|' \
+ -e 's|--ticket-b: #e6b900;|--ticket-b: #2391d6;|' \
  -e 's|<div class="coupon-value">¥2,000</div>|<div class="coupon-value">¥1,000</div>|' \
  -e 's|aria-label="ディスカウントパス">|aria-label="関係者パス">|' \
  -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag">音楽関係者専用</div>|' \
@@ -44,12 +43,12 @@ sed \
 echo "wrote  _template_artist.html"
 
 # _template_special.html を discount 版から派生させる(STILL045 と同じ形・11/16 keiju)
-# スペシャル / イエロー (¥2,500→¥1,500)・札なし・条件なし → ${slug}-1500/ 。¥1,000 の関係者パス(-sp)は UE だけ
+# スペシャル / オレンジ (¥2,500→¥1,500)・札なし・条件なし → ${slug}-1500/ 。¥1,000 の関係者パス(-sp)は UE だけ
 sed \
  -e 's|DISCOUNT PASS{{TITLE_SUFFIX}}|SPECIAL PASS{{TITLE_SUFFIX}}|' \
  -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">Special Pass</div>|' \
- -e 's|--ticket-a: #47b6f0;|--ticket-a: #f7d21e;|' \
- -e 's|--ticket-b: #2391d6;|--ticket-b: #e6b900;|' \
+ -e 's|--ticket-a: #f7d21e;|--ticket-a: #e07a35;|' \
+ -e 's|--ticket-b: #e6b900;|--ticket-b: #c9631f;|' \
  -e 's|<div class="coupon-value">¥2,000</div>|<div class="coupon-value">¥1,500</div>|' \
  -e 's|aria-label="ディスカウントパス">|aria-label="スペシャルパス">|' \
  -e 's@BLOCK6 | DISCOUNT PASS ¥2,500 → ¥2,000@BLOCK6 | SPECIAL PASS ¥2,500 → ¥1,500@' \
@@ -60,8 +59,8 @@ echo "wrote  _template_special.html"
 sed \
  -e 's|DISCOUNT PASS{{TITLE_SUFFIX}}|FREE PASS{{TITLE_SUFFIX}}|' \
  -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">Free Pass</div>|' \
- -e 's|--ticket-a: #47b6f0;|--ticket-a: #ff9a2e;|' \
- -e 's|--ticket-b: #2391d6;|--ticket-b: #f07a10;|' \
+ -e 's|--ticket-a: #f7d21e;|--ticket-a: #ff6ab5;|' \
+ -e 's|--ticket-b: #e6b900;|--ticket-b: #ef3f90;|' \
  -e 's|<div class="coupon-value">¥2,000</div>|<div class="coupon-value">FREE</div>|' \
  -e 's|aria-label="ディスカウントパス">|aria-label="フリーパス">|' \
  -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag">フリーゲスト（音楽関係者のみ）</div>|' \
@@ -69,7 +68,7 @@ sed \
  _template_discount.html > _template_free.html
 echo "wrote  _template_free.html"
 
-# 20代フリー(11/27 keiju): 配布者なし・URL 1つ(/20s/)。FREE と同じオレンジのバンド(どちらも ¥0)。身分証で年齢確認
+# 20代フリー(11/27 keiju): 配布者なし・URL 1つ(/20s/)。FREE と同じピンクのバンド(どちらも ¥0)。身分証で年齢確認
 sed \
  -e 's|FREE PASS{{TITLE_SUFFIX}}|20代 FREE PASS|' \
  -e 's|<div class="subtitle">Free Pass</div>|<div class="subtitle">20代 Free Pass</div>|' \
@@ -95,10 +94,10 @@ GROUP_NOTE_FREE="1枚で2名まで有効"
 GROUP_NOTE_20S="受付で年齢がわかる身分証をご提示ください"
 
 # リストバンド注記（チケット地色と同じ色のバンドを受付で渡す）。空文字なら .coupon-band:empty で非表示。
-BAND_NOTE_DISCOUNT="受付でブルーのリストバンドをお渡しします"
-BAND_NOTE_ARTIST="受付でグリーンのリストバンドをお渡しします"
-BAND_NOTE_SPECIAL="受付でイエローのリストバンドをお渡しします"
-BAND_NOTE_FREE="受付でオレンジのリストバンドをお渡しします"
+BAND_NOTE_DISCOUNT="受付でイエローのリストバンドをお渡しします"
+BAND_NOTE_ARTIST="受付でブルーのリストバンドをお渡しします"
+BAND_NOTE_SPECIAL="受付でオレンジのリストバンドをお渡しします"
+BAND_NOTE_FREE="受付でピンクのリストバンドをお渡しします"
 
 # ルート(index.html)・events/・guide/・djs/ は公式サイト(2027-01-01〜)。ここでは作らない。
 # 作り直すときは手元の block6-site/site/build_site.py → dist/ の中身をこのフォルダに上書きする。パスの各フォルダ・logo*.png・ogp.jpg・og/ のパス用画像は消さない。
@@ -169,11 +168,8 @@ generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$
 # /0123/ = 公式サイトに来た人に渡す ¥2,000 パス。/0123/ue/ など = DJ が自分のお客さんに配る ¥2,000 パス(どちらも 2027-01-01 keiju)。
 DJS_0123=("UE|ue" "P-KI|pki" "なおと↯まふぃあ|naoto" "FU-SE|fuse" "BAPE|bape" "DJ 8MAN|8man")
 PASS_EVENT="2027-01-23"
-BAND_NOTE_0123="受付でイエローのリストバンドをお渡しします"
 sed \
  -e 's|11/28 (SAT)|1/23 (SAT)|g' \
- -e 's|--ticket-a: #47b6f0;|--ticket-a: #f7d21e;|' \
- -e 's|--ticket-b: #2391d6;|--ticket-b: #e6b900;|' \
  -e 's|{{OG_IMAGE}}|{{OG_IMAGE}}?v=2|' \
  -e 's|2026 / <span class="accent">11 / 28</span> (SAT)|2027 / <span class="accent">1 / 23</span> (SAT)|' \
  -e 's|<span id="ticket-date">2026.9.26 (SAT)</span>|<span id="ticket-date">2027.1.23 (SAT)</span>|' \
@@ -182,16 +178,16 @@ sed \
  _template_discount.html > _template_0123.html
 map_0123=$(mktemp)
 trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map" "$map_0123"' EXIT
-generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_0123"
+generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
 for entry in "${DJS_0123[@]}"; do
-  generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_0123"
+  generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
 done
 
 {
   echo "# BLOCK6 — パスURL一覧"
   echo
   echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。"
-  echo "チケットの地色は受付で渡すリストバンドの色と同じ（1/23 の回から STILL045 と同じ色。当日客=グリーンはバンドのみ）。"
+  echo "チケットの地色は受付で渡すリストバンドの色と同じ（STILL045 と同じ色。当日客=グリーンはバンドのみ）。"
   echo
   echo "## URL一覧(1/23・2027)"
   echo
@@ -207,7 +203,7 @@ done
   echo
   echo "**公式サイト（IG bio の飛び先）:** ${BASE_URL}/"
   echo
-  echo "**2000円ゲスト（ブルー・¥2,500 → ¥2,000）:**"
+  echo "**2000円ゲスト（イエロー・¥2,500 → ¥2,000）:**"
   echo
   echo "| 配布者 | URL |"
   echo "|----|-----|"
@@ -215,7 +211,7 @@ done
     echo "| ${dj} | ${BASE_URL}/${dir}/ |"
   done < "$disc_map"
   echo
-  echo "**スペシャル（イエロー・¥2,500 → ¥1,500・個別に渡す用）:**"
+  echo "**スペシャル（オレンジ・¥2,500 → ¥1,500・個別に渡す用）:**"
   echo
   echo "| 配布者 | URL |"
   echo "|----|-----|"
@@ -223,7 +219,7 @@ done
     echo "| ${dj} | ${BASE_URL}/${dir}/ |"
   done < "$special_map"
   echo
-  echo "**関係者（グリーン・¥2,500 → ¥1,000・1枚で3名まで・UE のみ）:**"
+  echo "**関係者（ブルー・¥2,500 → ¥1,000・1枚で3名まで・UE のみ）:**"
   echo
   echo "| 配布者 | URL |"
   echo "|----|-----|"
@@ -231,7 +227,7 @@ done
     echo "| ${dj} | ${BASE_URL}/${dir}/ |"
   done < "$artist_map"
   echo
-  echo "**フリー（オレンジ・FREE・音楽関係者のみ・1枚で2名まで）:**"
+  echo "**フリー（ピンク・FREE・音楽関係者のみ・1枚で2名まで）:**"
   echo
   echo "| 配布者 | URL |"
   echo "|----|-----|"
@@ -239,7 +235,7 @@ done
     echo "| ${dj} | ${BASE_URL}/${dir}/ |"
   done < "$free_map"
   echo
-  echo "**20代フリー（オレンジ・FREE・配布者なし・身分証で年齢確認）:** ${BASE_URL}/20s/"
+  echo "**20代フリー（ピンク・FREE・配布者なし・身分証で年齢確認）:** ${BASE_URL}/20s/"
   echo
   echo "## ビルド"
   echo
