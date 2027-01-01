@@ -1,11 +1,11 @@
 # BLOCK6 — パスURL一覧
 
-11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートはイベント案内+LINKS（パス本体なし・UEの2000円パスへのリンクあり）。
+11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。
 チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。
 
 ## URL一覧
 
-**ルート（イベント案内+LINKS・IG bio の飛び先・UEパスへのリンク）:** https://block6.djue.me/
+**公式サイト（IG bio の飛び先）:** https://block6.djue.me/
 
 **2000円ゲスト（ブルー・¥2,500 → ¥2,000）:**
 

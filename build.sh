@@ -3,7 +3,7 @@
 # - 2000円ゲスト / ブルー (¥2,500→¥2,000)    : _template_discount.html → ${slug}/
 # - 関係者 / グリーン (¥2,500→¥1,000)            : _template_artist.html   → ${slug}-sp/
 # - フリー / オレンジ (FREE・UEのみ)              : _template_free.html     → ${slug}-free/
-# - ルート (案内+LINKS・パス本体なし・UEパスへのリンク): _template_discount.html から生成 → index.html
+# - ルートと events/ guide/ djs/ は公式サイト。このスクリプトでは触らない
 # URLは読めるスラッグ固定（例: /ue/ と /ue-sp/）。独自ドメイン block6.djue.me で公開。
 # _template_artist.html / _template_free.html は _template_discount.html から派生生成する（正本は discount 側）。
 # チケットの地色は受付で渡すリストバンドの色と同期させている（11/16 keiju: ¥2,000=ブルー/¥1,500=イエロー/¥1,000=グリーン/FREE=オレンジ。当日客=ピンクはバンドのみ）。
@@ -98,27 +98,8 @@ BAND_NOTE_ARTIST="受付でグリーンのリストバンドをお渡ししま�
 BAND_NOTE_SPECIAL="受付でイエローのリストバンドをお渡しします"
 BAND_NOTE_FREE="受付でオレンジのリストバンドをお渡しします"
 
-# ルートページ(IG bio の飛び先): パス本体は載せない(09-15 keiju)。イベント案内+LINKS欄(_links.html: Mixcloud/IG/会場/パス案内→UEのパス /ue/ へのリンク)。
-# カウントダウンは無し(09-13 keiju「カウントダウンいらない」)
-sed \
- -e 's|<title>BLOCK6 — DISCOUNT PASS{{TITLE_SUFFIX}}</title>|<title>BLOCK6 — 11/28 (SAT) @ Boogie54 Yokohama</title>|' \
- -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">@ Boogie54 Yokohama</div>|' \
- -e 's#BLOCK6 | DISCOUNT PASS ¥2,500 → ¥2,000#BLOCK6 | 11/28 (SAT) @ Boogie54 Yokohama#' \
- -e '/<section class="coupon"/,/<\/section>/d' \
- -e '/rule-after-pass/d' \
- -e '/rule-after-clock/d' \
- -e '/<section class="clock"/,/<\/section>/d' \
- -e "s|{{GA4_ID}}|${GA4_ID}|g" \
- -e "s|{{BASE_URL}}|${BASE_URL}|g" \
- -e "s|{{OG_IMAGE}}|${BASE_URL}/ogp.jpg|g" \
- -e 's|{{LOGO_SRC}}|logo_glow.png|g' \
- -e 's|{{GROUP_NOTE}}||g' \
- -e 's|{{PASS_EVENT}}||g' \
- -e 's|{{BAND_NOTE}}||g' \
- -e 's|{{NAME_CLASS}}||g' \
- -e '/{{LINKS}}/{' -e 'r _links.html' -e 'd' -e '}' \
- _template_discount.html > index.html
-echo "wrote  index.html"
+# ルート(index.html)・events/・guide/・djs/ は公式サイト(2027-01-01〜)。ここでは作らない。
+# 作り直すときは手元の block6-site/site/build_site.py → dist/ の中身をこのフォルダに上書きする。パスの各フォルダ・logo*.png・ogp.jpg・og/ のパス用画像は消さない。
 
 
 generate() {
@@ -181,12 +162,12 @@ generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$
 {
   echo "# BLOCK6 — パスURL一覧"
   echo
-  echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートはイベント案内+LINKS（パス本体なし・UEの2000円パスへのリンクあり）。"
+  echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。"
   echo "チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。"
   echo
   echo "## URL一覧"
   echo
-  echo "**ルート（イベント案内+LINKS・IG bio の飛び先・UEパスへのリンク）:** ${BASE_URL}/"
+  echo "**公式サイト（IG bio の飛び先）:** ${BASE_URL}/"
   echo
   echo "**2000円ゲスト（ブルー・¥2,500 → ¥2,000）:**"
   echo
