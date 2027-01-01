@@ -159,13 +159,27 @@ twenties_map=$(mktemp)
 trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map"' EXIT
 generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$BAND_NOTE_FREE"
 
+# ── 1/23(2027)の回 ── URL は回ごとに分ける(/0123/…)。11/28 のパスとひな形を混ぜない。
+# /0123/ = 公式サイトに来た人に渡す ¥2,000 パス(2027-01-01 keiju)。DJ ごとに配るときは /0123/ue/ のように足す。
+PASS_EVENT="2027-01-23"
+sed \
+ -e 's|11/28 (SAT)|1/23 (SAT)|g' \
+ -e 's|2026 / <span class="accent">11 / 28</span> (SAT)|2027 / <span class="accent">1 / 23</span> (SAT)|' \
+ -e 's|<span id="ticket-date">2026.9.26 (SAT)</span>|<span id="ticket-date">2027.1.23 (SAT)</span>|' \
+ -e 's|<div class="lineup-names">K.DA.B</div>|<div class="lineup-names">DJ 8MAN</div>|' \
+ -e 's|<small>次回のパスは DJ からお受け取りください</small>|<small>次回の案内は <a href="/" style="color:inherit">block6.djue.me</a> へ</small>|' \
+ _template_discount.html > _template_0123.html
+generate "BLOCK6" "0123" "_template_0123.html" "$(mktemp)" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+
 {
   echo "# BLOCK6 — パスURL一覧"
   echo
   echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。"
   echo "チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。"
   echo
-  echo "## URL一覧"
+  echo "**1/23(2027)公式サイトで渡す2000円パス（ブルー）:** ${BASE_URL}/0123/"
+  echo
+  echo "## URL一覧(11/28・終了)"
   echo
   echo "**公式サイト（IG bio の飛び先）:** ${BASE_URL}/"
   echo
