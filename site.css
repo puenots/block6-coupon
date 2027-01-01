@@ -56,3 +56,4 @@ footer{padding:44px 0 40px;border-top:1px solid var(--ln)}footer .w{display:grid
 
 @media(min-width:800px){.fl{grid-template-columns:repeat(4,1fr);gap:24px}}
 .btn.pv{flex-direction:column;gap:5px;padding:9px 20px;line-height:1.15;text-align:center}.btn.pv span{font-size:19px;white-space:nowrap}.btn.pv s{font-size:16px;text-decoration-thickness:1.5px}.btn.pv small{font-size:14px}.bar .btn.pv{flex:none;gap:3px;padding:6px 14px;min-height:48px}.bar .pv span{font-size:16px}.bar .pv s{font-size:14px}.bar .pv small{font-size:12px}@media(max-width:379px){.bar span[data-d]{display:none}}
+.bar [data-d]{white-space:nowrap}@media(max-width:400px){.bar .w,.bar{column-gap:8px}}
