@@ -3,7 +3,19 @@
 11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。
 チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。
 
-**1/23(2027)公式サイトで渡す2000円パス（ブルー）:** https://block6.djue.me/0123/
+## URL一覧(1/23・2027)
+
+**2000円（ブルー・¥2,500 → ¥2,000）。BLOCK6 は公式サイトに来た人に渡す分:**
+
+| 配布者 | URL |
+|----|-----|
+| BLOCK6 | https://block6.djue.me/0123/ |
+| UE | https://block6.djue.me/0123/ue/ |
+| P-KI | https://block6.djue.me/0123/pki/ |
+| なおと↯まふぃあ | https://block6.djue.me/0123/naoto/ |
+| FU-SE | https://block6.djue.me/0123/fuse/ |
+| BAPE | https://block6.djue.me/0123/bape/ |
+| DJ 8MAN | https://block6.djue.me/0123/8man/ |
 
 ## URL一覧(11/28・終了)
 

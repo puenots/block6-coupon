@@ -116,6 +116,10 @@ generate() {
   local name_class=""
   if [ "${#dj}" -gt 6 ]; then name_class=" long"; fi
 
+  # フォルダの深さに合わせてロゴの場所を変える(/ue/ → ../ 、/0123/ue/ → ../../)
+  local up="../" d="$dir"
+  while [[ "$d" == */* ]]; do up="../$up"; d="${d#*/}"; done
+
   mkdir -p "$dir"
   sed -e "s|{{DJ_NAME}}|${dj}|g" \
       -e "s|{{NAME_CLASS}}|${name_class}|g" \
@@ -123,7 +127,7 @@ generate() {
       -e "s|{{GA4_ID}}|${GA4_ID}|g" \
       -e "s|{{BASE_URL}}|${BASE_URL}|g" \
       -e "s|{{OG_IMAGE}}|${BASE_URL}/og/${dir}.jpg|g" \
-      -e 's|{{LOGO_SRC}}|../logo_glow.png|g' \
+      -e "s|{{LOGO_SRC}}|${up}logo_glow.png|g" \
       -e "s|{{GROUP_NOTE}}|${group_note}|g" \
       -e "s|{{PASS_EVENT}}|${PASS_EVENT}|g" \
       -e "s|{{BAND_NOTE}}|${band_note}|g" \
@@ -160,7 +164,8 @@ trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map"
 generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$BAND_NOTE_FREE"
 
 # ── 1/23(2027)の回 ── URL は回ごとに分ける(/0123/…)。11/28 のパスとひな形を混ぜない。
-# /0123/ = 公式サイトに来た人に渡す ¥2,000 パス(2027-01-01 keiju)。DJ ごとに配るときは /0123/ue/ のように足す。
+# /0123/ = 公式サイトに来た人に渡す ¥2,000 パス。/0123/ue/ など = DJ が自分のお客さんに配る ¥2,000 パス(どちらも 2027-01-01 keiju)。
+DJS_0123=("UE|ue" "P-KI|pki" "なおと↯まふぃあ|naoto" "FU-SE|fuse" "BAPE|bape" "DJ 8MAN|8man")
 PASS_EVENT="2027-01-23"
 sed \
  -e 's|11/28 (SAT)|1/23 (SAT)|g' \
@@ -169,7 +174,12 @@ sed \
  -e 's|<div class="lineup-names">K.DA.B</div>|<div class="lineup-names">DJ 8MAN</div>|' \
  -e 's|<small>次回のパスは DJ からお受け取りください</small>|<small>次回の案内は <a href="/" style="color:inherit">block6.djue.me</a> へ</small>|' \
  _template_discount.html > _template_0123.html
-generate "BLOCK6" "0123" "_template_0123.html" "$(mktemp)" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+map_0123=$(mktemp)
+trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map" "$map_0123"' EXIT
+generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+for entry in "${DJS_0123[@]}"; do
+  generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+done
 
 {
   echo "# BLOCK6 — パスURL一覧"
@@ -177,7 +187,15 @@ generate "BLOCK6" "0123" "_template_0123.html" "$(mktemp)" "$GROUP_NOTE_DISCOUNT
   echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。"
   echo "チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。"
   echo
-  echo "**1/23(2027)公式サイトで渡す2000円パス（ブルー）:** ${BASE_URL}/0123/"
+  echo "## URL一覧(1/23・2027)"
+  echo
+  echo "**2000円（ブルー・¥2,500 → ¥2,000）。BLOCK6 は公式サイトに来た人に渡す分:**"
+  echo
+  echo "| 配布者 | URL |"
+  echo "|----|-----|"
+  while IFS=$'\t' read -r dj dir; do
+    echo "| ${dj} | ${BASE_URL}/${dir}/ |"
+  done < "$map_0123"
   echo
   echo "## URL一覧(11/28・終了)"
   echo
