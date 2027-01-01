@@ -17,6 +17,29 @@
 | BAPE | https://block6.djue.me/0123/bape/ |
 | DJ 8MAN | https://block6.djue.me/0123/8man/ |
 
+**スペシャル（オレンジ・¥2,500 → ¥1,500・個別に渡す用）:**
+
+| 配布者 | URL |
+|----|-----|
+| UE | https://block6.djue.me/0123/ue-1500/ |
+| P-KI | https://block6.djue.me/0123/pki-1500/ |
+| なおと↯まふぃあ | https://block6.djue.me/0123/naoto-1500/ |
+| FU-SE | https://block6.djue.me/0123/fuse-1500/ |
+| BAPE | https://block6.djue.me/0123/bape-1500/ |
+| DJ 8MAN | https://block6.djue.me/0123/8man-1500/ |
+
+**関係者（ブルー・¥2,500 → ¥1,000・1枚で3名まで・UE のみ）:**
+
+| 配布者 | URL |
+|----|-----|
+| UE | https://block6.djue.me/0123/ue-sp/ |
+
+**フリー（ピンク・FREE・音楽関係者のみ・1枚で2名まで）:**
+
+| 配布者 | URL |
+|----|-----|
+| UE | https://block6.djue.me/0123/ue-free/ |
+
 ## URL一覧(11/28・終了)
 
 **公式サイト（IG bio の飛び先）:** https://block6.djue.me/

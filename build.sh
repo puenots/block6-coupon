@@ -168,20 +168,31 @@ generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$
 # /0123/ = 公式サイトに来た人に渡す ¥2,000 パス。/0123/ue/ など = DJ が自分のお客さんに配る ¥2,000 パス(どちらも 2027-01-01 keiju)。
 DJS_0123=("UE|ue" "P-KI|pki" "なおと↯まふぃあ|naoto" "FU-SE|fuse" "BAPE|bape" "DJ 8MAN|8man")
 PASS_EVENT="2027-01-23"
-sed \
- -e 's|11/28 (SAT)|1/23 (SAT)|g' \
- -e 's|{{OG_IMAGE}}|{{OG_IMAGE}}?v=2|' \
- -e 's|2026 / <span class="accent">11 / 28</span> (SAT)|2027 / <span class="accent">1 / 23</span> (SAT)|' \
- -e 's|<span id="ticket-date">2026.9.26 (SAT)</span>|<span id="ticket-date">2027.1.23 (SAT)</span>|' \
- -e 's|<div class="lineup-names">K.DA.B</div>|<div class="lineup-names">DJ 8MAN</div>|' \
- -e 's|<small>次回のパスは DJ からお受け取りください</small>|<small>次回の案内は <a href="/" style="color:inherit">block6.djue.me</a> へ</small>|' \
- _template_discount.html > _template_0123.html
-map_0123=$(mktemp)
-trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map" "$map_0123"' EXIT
+# 11/28 のひな形から 1/23 のひな形を作る(元 → 先)
+to_0123() {
+ sed \
+  -e 's|11/28 (SAT)|1/23 (SAT)|g' \
+  -e 's|{{OG_IMAGE}}|{{OG_IMAGE}}?v=2|' \
+  -e 's|2026 / <span class="accent">11 / 28</span> (SAT)|2027 / <span class="accent">1 / 23</span> (SAT)|' \
+  -e 's|<span id="ticket-date">2026.9.26 (SAT)</span>|<span id="ticket-date">2027.1.23 (SAT)</span>|' \
+  -e 's|<div class="lineup-names">K.DA.B</div>|<div class="lineup-names">DJ 8MAN</div>|' \
+  -e 's|<small>次回のパスは DJ からお受け取りください</small>|<small>次回の案内は <a href="/" style="color:inherit">block6.djue.me</a> へ</small>|' \
+  "$1" > "$2"
+}
+to_0123 _template_discount.html _template_0123.html
+to_0123 _template_special.html _template_0123_1500.html
+to_0123 _template_artist.html _template_0123_sp.html
+to_0123 _template_free.html _template_0123_free.html
+map_0123=$(mktemp); map_0123_1500=$(mktemp); map_0123_sp=$(mktemp); map_0123_free=$(mktemp)
+trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map" "$map_0123" "$map_0123_1500" "$map_0123_sp" "$map_0123_free"' EXIT
 generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
 for entry in "${DJS_0123[@]}"; do
   generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+  generate "${entry%%|*}" "0123/${entry##*|}-1500" "_template_0123_1500.html" "$map_0123_1500" "$GROUP_NOTE_SPECIAL" "$BAND_NOTE_SPECIAL"
 done
+# ¥1,000 と FREE は UE だけ(2027-01-02 keiju)
+generate "UE" "0123/ue-sp" "_template_0123_sp.html" "$map_0123_sp" "$GROUP_NOTE_ARTIST" "$BAND_NOTE_ARTIST"
+generate "UE" "0123/ue-free" "_template_0123_free.html" "$map_0123_free" "$GROUP_NOTE_FREE" "$BAND_NOTE_FREE"
 
 {
   echo "# BLOCK6 — パスURL一覧"
@@ -198,6 +209,30 @@ done
   while IFS=$'\t' read -r dj dir; do
     echo "| ${dj} | ${BASE_URL}/${dir}/ |"
   done < "$map_0123"
+  echo
+  echo "**スペシャル（オレンジ・¥2,500 → ¥1,500・個別に渡す用）:**"
+  echo
+  echo "| 配布者 | URL |"
+  echo "|----|-----|"
+  while IFS=$'\t' read -r dj dir; do
+    echo "| ${dj} | ${BASE_URL}/${dir}/ |"
+  done < "$map_0123_1500"
+  echo
+  echo "**関係者（ブルー・¥2,500 → ¥1,000・1枚で3名まで・UE のみ）:**"
+  echo
+  echo "| 配布者 | URL |"
+  echo "|----|-----|"
+  while IFS=$'\t' read -r dj dir; do
+    echo "| ${dj} | ${BASE_URL}/${dir}/ |"
+  done < "$map_0123_sp"
+  echo
+  echo "**フリー（ピンク・FREE・音楽関係者のみ・1枚で2名まで）:**"
+  echo
+  echo "| 配布者 | URL |"
+  echo "|----|-----|"
+  while IFS=$'\t' read -r dj dir; do
+    echo "| ${dj} | ${BASE_URL}/${dir}/ |"
+  done < "$map_0123_free"
   echo
   echo "## URL一覧(11/28・終了)"
   echo
