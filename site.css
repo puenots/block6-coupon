@@ -18,7 +18,7 @@ a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}.lav a:focus-visi
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0005,transparent 30%,transparent 48%,#0c0a18e0)}
 .hero .in{position:absolute;z-index:1;inset:auto 0 0;padding:0 max(5vw,18px) 30px}
 .hero .logo{position:absolute;z-index:1;top:16px;left:max(calc(5vw - 10px),10px);width:min(62vw,400px)}
-.hero h1{font:700 clamp(16px,2vw,22px)/1.55 "Noto Sans JP",sans-serif;margin:10px 0 14px}
+.hero h1{font:400 clamp(30px,3.2vw,46px)/1.08 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:10px 0 12px}
 .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px}.row .n{font-size:clamp(88px,12vw,170px)}.row .btn{font-size:17px;min-height:54px}
 .day{display:block;font-size:clamp(118px,21vw,290px);margin:0 0 6px -.03em}
 .fact div{display:grid;grid-template-columns:6em 1fr;padding:13px 0;border-top:1px solid var(--ln)}.fact dt{color:var(--dim);font-size:14px}.fact dd{font-weight:700}.fact small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
