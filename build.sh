@@ -6,6 +6,8 @@
 # - ルートと events/ guide/ djs/ は公式サイト。このスクリプトでは触らない
 # URLは読めるスラッグ固定（例: /ue/ と /ue-sp/）。独自ドメイン block6.djue.me で公開。
 # _template_artist.html / _template_free.html は _template_discount.html から派生生成する（正本は discount 側）。
+# ★ 1/23(2027)の回から色は STILL045 と同じ（2027-01-02 keiju）: ¥2,000=イエロー/¥1,500=オレンジ/¥1,000=ブルー/FREE=ピンク/当日客=グリーン(バンドのみ)。次の回のひな形もこの色で作る。
+# 下の色は 11/28 の回まで（終わったパスなのでそのまま）。
 # チケットの地色は受付で渡すリストバンドの色と同期させている（11/16 keiju: ¥2,000=ブルー/¥1,500=イエロー/¥1,000=グリーン/FREE=オレンジ。当日客=ピンクはバンドのみ）。
 
 set -euo pipefail
@@ -167,8 +169,12 @@ generate "20代" "20s" "_template_20s.html" "$twenties_map" "$GROUP_NOTE_20S" "$
 # /0123/ = 公式サイトに来た人に渡す ¥2,000 パス。/0123/ue/ など = DJ が自分のお客さんに配る ¥2,000 パス(どちらも 2027-01-01 keiju)。
 DJS_0123=("UE|ue" "P-KI|pki" "なおと↯まふぃあ|naoto" "FU-SE|fuse" "BAPE|bape" "DJ 8MAN|8man")
 PASS_EVENT="2027-01-23"
+BAND_NOTE_0123="受付でイエローのリストバンドをお渡しします"
 sed \
  -e 's|11/28 (SAT)|1/23 (SAT)|g' \
+ -e 's|--ticket-a: #47b6f0;|--ticket-a: #f7d21e;|' \
+ -e 's|--ticket-b: #2391d6;|--ticket-b: #e6b900;|' \
+ -e 's|{{OG_IMAGE}}|{{OG_IMAGE}}?v=2|' \
  -e 's|2026 / <span class="accent">11 / 28</span> (SAT)|2027 / <span class="accent">1 / 23</span> (SAT)|' \
  -e 's|<span id="ticket-date">2026.9.26 (SAT)</span>|<span id="ticket-date">2027.1.23 (SAT)</span>|' \
  -e 's|<div class="lineup-names">K.DA.B</div>|<div class="lineup-names">DJ 8MAN</div>|' \
@@ -176,20 +182,20 @@ sed \
  _template_discount.html > _template_0123.html
 map_0123=$(mktemp)
 trap 'rm -f "$disc_map" "$artist_map" "$free_map" "$special_map" "$twenties_map" "$map_0123"' EXIT
-generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+generate "BLOCK6" "0123" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_0123"
 for entry in "${DJS_0123[@]}"; do
-  generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+  generate "${entry%%|*}" "0123/${entry##*|}" "_template_0123.html" "$map_0123" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_0123"
 done
 
 {
   echo "# BLOCK6 — パスURL一覧"
   echo
   echo "11/28 (SAT) @ Boogie54 Yokohama。配布者別のパスURL。ルートは公式サイト。"
-  echo "チケットの地色は受付で渡すリストバンドの色と同じ（当日客=ピンクはバンドのみ）。"
+  echo "チケットの地色は受付で渡すリストバンドの色と同じ（1/23 の回から STILL045 と同じ色。当日客=グリーンはバンドのみ）。"
   echo
   echo "## URL一覧(1/23・2027)"
   echo
-  echo "**2000円（ブルー・¥2,500 → ¥2,000）。BLOCK6 は公式サイトに来た人に渡す分:**"
+  echo "**2000円（イエロー・¥2,500 → ¥2,000）。BLOCK6 は公式サイトに来た人に渡す分:**"
   echo
   echo "| 配布者 | URL |"
   echo "|----|-----|"
